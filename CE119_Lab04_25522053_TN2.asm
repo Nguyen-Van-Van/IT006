@@ -50,12 +50,6 @@ tn2_loop:
         li    $v0, 10
         syscall
 
-#----------------------------------------------------------------
-# multu_sw: nhan khong dau 32 x 32 -> 64 bit (dich-cong 32 vong)
-#   vao: $a0 = so bi nhan, $a1 = so nhan
-#   ra : $v0 = 32 bit thap, $v1 = 32 bit cao
-#   dung: $t0-$t3
-#----------------------------------------------------------------
 multu_sw:
         move  $t0, $a0              # so bi nhan, nua thap
         move  $t1, $zero            # so bi nhan, nua cao
@@ -79,11 +73,6 @@ mu_shift:
         bne   $t2, $zero, mu_loop
         jr    $ra
 
-#----------------------------------------------------------------
-# mult_sw: nhan co dau 32 x 32 -> 64 bit
-#   vao: $a0, $a1 ; ra: $v0 = 32 bit thap, $v1 = 32 bit cao
-#   khung 8 byte: 4($sp) = $ra, 0($sp) = $s0
-#----------------------------------------------------------------
 mult_sw:
         addi  $sp, $sp, -8
         sw    $ra, 4($sp)
@@ -106,9 +95,6 @@ ms_done:
         addi  $sp, $sp, 8
         jr    $ra
 
-#----------------------------------------------------------------
-# print_pair (cap san)
-#----------------------------------------------------------------
 print_pair:
         move  $t9, $a1
         li    $v0, 34
